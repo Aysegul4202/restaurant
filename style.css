@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FAF7F2;
+    color: #44352D;
+}
+
+/* HEADER */
+
+header {
+    background: #EADFD2;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+header h1 {
+    color: #795C49;
+    font-size: 26px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #44352D;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #B98570;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    background: linear-gradient(135deg, #F2E8DE, #EADFD2, #FAF7F2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero p {
+    color: #B98570;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    color: #795C49;
+    font-size: 46px;
+    margin-bottom: 15px;
+}
+
+.hero h3 {
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    background: #795C49;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+.main-button:hover {
+    background: #B98570;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 70px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #795C49;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #806D60;
+    margin-bottom: 35px;
+}
+
+/* MENU */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.food-card {
+    background: white;
+    padding: 16px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(68, 53, 45, 0.10);
+    transition: transform 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.food-card h3 {
+    color: #795C49;
+    margin: 16px 0 10px;
+}
+
+.food-card p {
+    color: #806D60;
+    min-height: 40px;
+    margin-bottom: 12px;
+}
+
+.food-card strong {
+    display: block;
+    color: #B98570;
+    font-size: 20px;
+    margin: 15px;
+}
+
+.add-cart,
+#clear-cart {
+    background: #795C49;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.add-cart:hover,
+#clear-cart:hover {
+    background: #B98570;
+}
+
+/* CART */
+
+.cart-section {
+    background: #F2E8DE;
+}
+
+#cart-items {
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: white;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 12px;
+}
+
+.cart-item button {
+    background: #B98570;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+
+/* GALLERY */
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(68, 53, 45, 0.12);
+    transition: transform 0.3s;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.03);
+}
+
+/* CONTACT */
+
+.contact {
+    background: #EADFD2;
+}
+
+/* FOOTER */
+
+footer {
+    background: #44352D;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .section {
+        padding: 45px 5%;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+}

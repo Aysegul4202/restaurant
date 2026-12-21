@@ -1,0 +1,96 @@
+// Warenkorb
+
+let cart = [];
+
+const cartItems = document.getElementById("cart-items");
+const cartTotal = document.getElementById("cart-total");
+
+function updateCart() {
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Ihr Warenkorb ist noch leer.</p>";
+    }
+
+    cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const name = document.createElement("span");
+        name.textContent = item.name + " × " + item.quantity;
+
+        const price = document.createElement("strong");
+        price.textContent =
+            (item.price * item.quantity).toFixed(2).replace(".", ",") + " €";
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.onclick = () => {
+            item.quantity--;
+
+            if (item.quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCart();
+        };
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.onclick = () => {
+            item.quantity++;
+            updateCart();
+        };
+
+        const remove = document.createElement("button");
+        remove.textContent = "×";
+        remove.onclick = () => {
+            cart.splice(index, 1);
+            updateCart();
+        };
+
+        row.append(name, price, minus, plus, remove);
+        cartItems.appendChild(row);
+    });
+
+    cartTotal.textContent =
+        total.toFixed(2).replace(".", ",") + " €";
+}
+
+
+// Produkte hinzufügen
+
+document.querySelectorAll(".add-cart").forEach(button => {
+    button.addEventListener("click", () => {
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+
+        const existing = cart.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        updateCart();
+    });
+});
+
+
+// Warenkorb leeren
+
+document.getElementById("clear-cart").addEventListener("click", () => {
+    cart = [];
+    updateCart();
+});
+
+updateCart();
